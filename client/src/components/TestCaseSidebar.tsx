@@ -60,11 +60,11 @@ const TestCaseSidebar: React.FC<TestCaseSidebarProps> = ({ isOpen, onClose, test
 
   const getPriorityColor = (priority: string) => {
     switch (priority) {
-      case 'critical': return 'bg-red-100 text-red-800 border-red-200';
-      case 'high': return 'bg-orange-100 text-orange-800 border-orange-200';
-      case 'medium': return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      case 'low': return 'bg-green-100 text-green-800 border-green-200';
-      default: return 'bg-gray-100 text-gray-800 border-gray-200';
+      case 'critical': return 'bg-red-50 text-red-700 border-red-100';
+      case 'high': return 'bg-orange-50 text-orange-700 border-orange-100';
+      case 'medium': return 'bg-yellow-50 text-yellow-700 border-yellow-100';
+      case 'low': return 'bg-green-50 text-green-700 border-green-100';
+      default: return 'bg-gray-50 text-gray-800 border-gray-200';
     }
   };
 
@@ -104,7 +104,7 @@ const TestCaseSidebar: React.FC<TestCaseSidebarProps> = ({ isOpen, onClose, test
         title="Потяните, чтобы изменить ширину"
       />
       {/* Header */}
-      <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 flex items-start justify-between">
+      <div className="bg-slate-800 text-white p-6 flex items-start justify-between">
         <div className="flex-1 pr-4">
           <div className="flex items-center gap-2 mb-2">
             <h2
@@ -145,7 +145,10 @@ const TestCaseSidebar: React.FC<TestCaseSidebarProps> = ({ isOpen, onClose, test
               <TagIcon className="w-4 h-4 text-gray-500" />
               <span className="text-sm font-medium text-gray-600">Приоритет</span>
             </div>
-            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${getPriorityColor(currentTestCase.priority)}`}>
+            <span
+              className={`priority-badge inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${getPriorityColor(currentTestCase.priority)}`}
+              data-priority={currentTestCase.priority}
+            >
               {currentTestCase.priority === 'critical' && 'Критический'}
               {currentTestCase.priority === 'high' && 'Высокий'}
               {currentTestCase.priority === 'medium' && 'Средний'}
@@ -175,7 +178,9 @@ const TestCaseSidebar: React.FC<TestCaseSidebarProps> = ({ isOpen, onClose, test
               <h3 className="text-lg font-semibold text-gray-800">Описание</h3>
             </div>
             <div className="text-gray-700 break-words whitespace-pre-line leading-relaxed" title={currentTestCase.description}>
-              {currentTestCase.description}
+              {currentTestCase.description && currentTestCase.description.length > 300
+                ? currentTestCase.description.slice(0, 300) + '…'
+                : currentTestCase.description}
             </div>
           </div>
         )}
@@ -188,7 +193,9 @@ const TestCaseSidebar: React.FC<TestCaseSidebarProps> = ({ isOpen, onClose, test
               <h3 className="text-lg font-semibold text-gray-800">Предусловия</h3>
             </div>
             <div className="text-gray-700 break-words whitespace-pre-line leading-relaxed" title={currentTestCase.preconditions}>
-              {currentTestCase.preconditions}
+              {currentTestCase.preconditions && currentTestCase.preconditions.length > 200
+                ? currentTestCase.preconditions.slice(0, 200) + '…'
+                : currentTestCase.preconditions}
             </div>
           </div>
         )}
@@ -214,7 +221,9 @@ const TestCaseSidebar: React.FC<TestCaseSidebarProps> = ({ isOpen, onClose, test
               <h3 className="text-lg font-semibold text-gray-800">Ожидаемый результат</h3>
             </div>
             <div className="text-gray-700 break-words whitespace-pre-line leading-relaxed text-sm" title={currentTestCase.expectedResult || currentTestCase.expected_result || ''}>
-              {currentTestCase.expectedResult || currentTestCase.expected_result || ''}
+              {(currentTestCase.expectedResult || currentTestCase.expected_result) && (currentTestCase.expectedResult || currentTestCase.expected_result || '').length > 200
+                ? (currentTestCase.expectedResult || currentTestCase.expected_result || '').slice(0, 200) + '…'
+                : (currentTestCase.expectedResult || currentTestCase.expected_result || '')}
             </div>
           </div>
         )}
@@ -269,7 +278,10 @@ export const TestCaseSidebarView: React.FC<{
           <TagIcon className="w-4 h-4 text-gray-500" />
           <span className="text-xs font-medium text-gray-600">Приоритет</span>
         </div>
-        <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold ${getPriorityColor(testCase.priority)}`}> 
+        <span
+          className={`priority-badge inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold ${getPriorityColor(testCase.priority)}`}
+          data-priority={testCase.priority}
+        > 
           {testCase.priority === 'critical' && 'Критический'}
           {testCase.priority === 'high' && 'Высокий'}
           {testCase.priority === 'medium' && 'Средний'}
