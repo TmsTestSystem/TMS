@@ -566,15 +566,17 @@ const TestCaseTree: React.FC<TestCaseTreeProps> = ({
             {childSections.map(childSection => renderSection(childSection, level + 1))}
             
             {/* Тест-кейсы раздела */}
-            {sectionTestCases.map(testCase => (
+            {sectionTestCases.map(testCase => {
+              const isSelected = selectedTestCaseId === testCase.id;
+              return (
               <div
                 key={testCase.id}
                 draggable
                 onDragStart={(e) => handleDragStart(e, testCase)}
                 onDragEnd={handleDragEnd}
                 onClick={() => onTestCaseSelect(testCase)}
-                className={`flex items-center gap-2 px-2 py-1 hover:bg-gray-100 rounded cursor-pointer ml-4 group ${
-                  selectedTestCaseId === testCase.id ? 'bg-blue-100' : ''
+                className={`case-row flex items-center gap-2 px-2 py-1 hover:bg-gray-100 rounded cursor-pointer ml-4 group ${
+                  isSelected ? 'case-row--selected' : ''
                 } ${draggedTestCase?.id === testCase.id ? 'opacity-50' : ''}`}
               >
                 <input
@@ -616,7 +618,8 @@ const TestCaseTree: React.FC<TestCaseTreeProps> = ({
                   </button>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
@@ -814,15 +817,17 @@ const TestCaseTree: React.FC<TestCaseTreeProps> = ({
           <div className="flex items-center gap-2 px-2 py-1 text-gray-500 text-xs uppercase tracking-wide">
             <FolderIcon className="w-3 h-3" /> Без раздела
           </div>
-          {unassignedTestCases.map(testCase => (
+            {unassignedTestCases.map(testCase => {
+              const isSelected = selectedTestCaseId === testCase.id;
+              return (
             <div
               key={testCase.id}
               draggable
               onDragStart={(e) => handleDragStart(e, testCase)}
               onDragEnd={handleDragEnd}
               onClick={() => onTestCaseSelect(testCase)}
-              className={`flex items-center gap-2 px-2 py-1 hover:bg-gray-100 rounded cursor-pointer ml-4 group ${
-                selectedTestCaseId === testCase.id ? 'bg-blue-100' : ''
+              className={`case-row flex items-center gap-2 px-2 py-1 hover:bg-gray-100 rounded cursor-pointer ml-4 group ${
+                isSelected ? 'case-row--selected' : ''
               } ${draggedTestCase?.id === testCase.id ? 'opacity-50' : ''}`}
             >
               <input
@@ -864,7 +869,8 @@ const TestCaseTree: React.FC<TestCaseTreeProps> = ({
                 </button>
               </div>
             </div>
-          ))}
+          );
+        })}
         </div>
       )}
 

@@ -1,15 +1,17 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext.tsx';
-import { 
-  Home, 
-  FolderOpen, 
-  FileText, 
-  ClipboardList, 
-  Play, 
+import {
+  Home,
+  FolderOpen,
+  FileText,
+  ClipboardList,
+  Play,
   LogOut,
   User,
   Menu,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { InformationCircleIcon } from '@heroicons/react/24/outline';
 import { handleApiError } from '../utils/errorHandler.ts';
@@ -47,6 +49,25 @@ const Layout: React.FC = () => {
   const importBtnRef = useRef<HTMLButtonElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
 
+  // Тема (light/dark) с сохранением в localStorage
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window === 'undefined') return 'light';
+    const stored = window.localStorage.getItem('tms-theme');
+    if (stored === 'dark' || stored === 'light') return stored;
+    return 'light';
+  });
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const body = document.body;
+    if (theme === 'dark') {
+      body.classList.add('theme-dark');
+    } else {
+      body.classList.remove('theme-dark');
+    }
+    window.localStorage.setItem('tms-theme', theme);
+  }, [theme]);
+
   const handleTooltip = (show: boolean) => {
     if (show && importBtnRef.current) {
       const rect = importBtnRef.current.getBoundingClientRect();
@@ -82,9 +103,24 @@ const Layout: React.FC = () => {
       {/* Desktop */}
       <div className="hidden md:fixed md:inset-y-0 md:left-0 md:z-50 md:w-64 md:block sidebar bg-white border-r border-gray-200 h-full overflow-y-auto">
         <div className="flex flex-col h-full">
-          {/* Logo */}
-          <div className="flex items-center justify-center h-16 px-4 border-b border-gray-200">
+          {/* Logo + theme toggle */}
+          <div className="flex items-center justify-between h-16 px-4 border-b border-gray-200">
             <h1 className="text-xl font-bold text-gray-900">ТМС для СПР</h1>
+            <button
+              type="button"
+              onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+              className={`ml-2 inline-flex items-center justify-center w-9 h-9 rounded-full border shadow-sm transition-colors ${
+                theme === 'light'
+                  ? 'border-gray-300 bg-gray-50 hover:bg-gray-100 text-gray-800'
+                  : 'border-gray-600 bg-gray-800 hover:bg-gray-700 text-white'
+              }`}
+              aria-label={theme === 'light' ? 'Включить тёмную тему' : 'Включить светлую тему'}
+              title={theme === 'light' ? 'Тёмная тема' : 'Светлая тема'}
+            >
+              <span className="text-lg leading-none">
+                {theme === 'light' ? '☾' : '☀'}
+              </span>
+            </button>
           </div>
           {/* Navigation */}
           <nav className="flex-1 px-4 py-6 space-y-2">
