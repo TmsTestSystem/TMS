@@ -178,9 +178,7 @@ const TestCaseSidebar: React.FC<TestCaseSidebarProps> = ({ isOpen, onClose, test
               <h3 className="text-lg font-semibold text-gray-800">Описание</h3>
             </div>
             <div className="text-gray-700 break-words whitespace-pre-line leading-relaxed" title={currentTestCase.description}>
-              {currentTestCase.description && currentTestCase.description.length > 300
-                ? currentTestCase.description.slice(0, 300) + '…'
-                : currentTestCase.description}
+              {currentTestCase.description}
             </div>
           </div>
         )}
@@ -193,9 +191,7 @@ const TestCaseSidebar: React.FC<TestCaseSidebarProps> = ({ isOpen, onClose, test
               <h3 className="text-lg font-semibold text-gray-800">Предусловия</h3>
             </div>
             <div className="text-gray-700 break-words whitespace-pre-line leading-relaxed" title={currentTestCase.preconditions}>
-              {currentTestCase.preconditions && currentTestCase.preconditions.length > 200
-                ? currentTestCase.preconditions.slice(0, 200) + '…'
-                : currentTestCase.preconditions}
+              {currentTestCase.preconditions}
             </div>
           </div>
         )}
@@ -221,9 +217,7 @@ const TestCaseSidebar: React.FC<TestCaseSidebarProps> = ({ isOpen, onClose, test
               <h3 className="text-lg font-semibold text-gray-800">Ожидаемый результат</h3>
             </div>
             <div className="text-gray-700 break-words whitespace-pre-line leading-relaxed text-sm" title={currentTestCase.expectedResult || currentTestCase.expected_result || ''}>
-              {(currentTestCase.expectedResult || currentTestCase.expected_result) && (currentTestCase.expectedResult || currentTestCase.expected_result || '').length > 200
-                ? (currentTestCase.expectedResult || currentTestCase.expected_result || '').slice(0, 200) + '…'
-                : (currentTestCase.expectedResult || currentTestCase.expected_result || '')}
+              {currentTestCase.expectedResult || currentTestCase.expected_result || ''}
             </div>
           </div>
         )}

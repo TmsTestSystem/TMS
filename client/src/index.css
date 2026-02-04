@@ -315,9 +315,11 @@ body.theme-dark .case-row.case-row--selected {
   box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.8);
 }
 
-/* Общие ховеры (папки, пункты меню, иконки) в тёмной теме */
+/* Общие ховеры (папки, строки списков, иконки) в тёмной теме */
+body.theme-dark .hover\:bg-gray-50:hover,
 body.theme-dark .hover\:bg-gray-100:hover,
-body.theme-dark .hover\:bg-gray-200:hover {
+body.theme-dark .hover\:bg-gray-200:hover,
+body.theme-dark .hover\:bg-white:hover {
   background-color: #020617 !important;
   box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.35);
 }
